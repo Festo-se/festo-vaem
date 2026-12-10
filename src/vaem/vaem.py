@@ -103,7 +103,7 @@ class VAEM:
         """
         self._backend.deselect_valve(valve_id)
 
-    def set_valve_switching_time(self, valve_id: int, opening_time: int) -> None:
+    def set_valve_switching_time(self, valve_id: int, opening_time: int | float) -> None:
         """
         Sets the switching time for the specified valve.
 
@@ -116,7 +116,7 @@ class VAEM:
 
         Args:
             valve_id (int): ID number of the valve for configuration
-            opening_time (int): Time in milliseconds of which the Valve with the ID will be opened
+            opening_time (int | float): Time in milliseconds of which the Valve with the ID will be opened
 
         Returns:
             None
@@ -138,7 +138,7 @@ class VAEM:
         """
         self._backend.open_selected_valves()
 
-    def open_valves(self, timings: dict[int, int]) -> None:
+    def open_valves(self, timings: dict[int, int | float]) -> None:
         """
         Selects and opens valves with specified actuation times.
 
@@ -156,7 +156,7 @@ class VAEM:
             vaem.open_valves(timings = valve_opening_times)
 
         Args:
-            timings (dict): Dictionary of valve indices and actuation times
+            timings (dict[int, int | float]): Dictionary of valve indices and actuation times
 
         Returns:
             None
