@@ -14,8 +14,8 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 keywords = ["Festo", "Valve", "Valves", "Actuation", "Valve Controller", "Controller"]
-version = "0.3.2"
-requires-python = ">=3.10"
+version = "0.3.3"
+requires-python = ">=3.11"
 dependencies = [
     "pymodbus>=3.11.4",
     "pyserial<=3.5",
@@ -32,14 +32,14 @@ serial = [
 ]
 
 [build-system]
-requires = ["uv_build>=0.9.17,<0.13.0"]
+requires = ["uv_build>=0.11.17,<0.16.0"]
 build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
     "festo-python-logging>=0.0.10",
     "pyserial<=3.5",
-    "pymodbus[simulator]<=3.15.0",
+    "pymodbus[simulator]",
     "pytest>=9.0.1",
     "pytest-cov>=7.0.0",
     "pytest-mock>=3.14.0",
