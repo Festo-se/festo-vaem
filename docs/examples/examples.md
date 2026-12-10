@@ -109,7 +109,7 @@ for _ in range(1, 9):
 
 vaem.open_selected_valves()
 
-for _ in range(1,9):
+for _ in range(1, 9):
     vaem.deselect_valve(_)
 ```
 
