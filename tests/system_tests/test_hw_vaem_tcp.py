@@ -109,6 +109,14 @@ class TestVAEMHardwareValveOperations:
 class TestVAEMHardwareValveSwitchingTime:
     """Test valve switching time operations."""
 
+    def test_fractional_switching_time_rounds_before_readback(self, vaem_device):
+        """Test fractional switching time rounding on the device."""
+        valve_id = 1
+        vaem_device.set_valve_switching_time(valve_id, 32.99)
+        time.sleep(0.04)
+
+        assert vaem_device.get_valve_switching_time(valve_id) == 33
+
     def test_set_switching_time_single_valve(self, vaem_device):
         """Test setting switching time for a single valve."""
         valve_id = 1

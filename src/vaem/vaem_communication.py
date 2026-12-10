@@ -354,7 +354,7 @@ class VAEMBase(ABC):
         else:
             logger.warning("No VAEM Connected!!")
 
-    def set_valve_switching_time(self, valve_id: int, opening_time: int) -> None:
+    def set_valve_switching_time(self, valve_id: int, opening_time: int | float) -> None:
         """
         Set the switching time for the specified valve.
 
@@ -367,7 +367,7 @@ class VAEMBase(ABC):
 
         Args:
             valve_id (int): ID number of the valve for configuration
-            opening_time (int): Time in milliseconds of which the Valve with the ID will be opened
+            opening_time (int | float): Time in milliseconds of which the Valve with the ID will be opened
 
         Returns:
             None
@@ -376,7 +376,7 @@ class VAEMBase(ABC):
             ValueError: Valve index out of bounds
         """
         if self._init_done:
-            opening_time = int(opening_time / 0.2)
+            opening_time = int(round(opening_time / 0.2))
             if (opening_time in range(0, 9999999999999)) and (valve_id in range(1, 9)):
                 data = self.get_transfer_value(
                     VaemAccess.WRITE.value,
@@ -430,7 +430,7 @@ class VAEMBase(ABC):
         else:
             logger.warning("No VAEM Connected!!")
 
-    def open_valves(self, timings: dict[int, int]) -> None:
+    def open_valves(self, timings: dict[int, int | float]) -> None:
         """
         Select and opens valves with specified actuation times.
 
@@ -448,7 +448,7 @@ class VAEMBase(ABC):
             vaem.open_valves(timings = valve_opening_times)
 
         Args:
-            timings (dict): Dictionary of valve indices and actuation times
+            timings (dict[int, int | float]): Dictionary of valve indices and actuation times
 
         Returns:
             None
