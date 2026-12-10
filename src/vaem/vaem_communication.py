@@ -376,7 +376,7 @@ class VAEMBase(ABC):
             ValueError: Valve index out of bounds
         """
         if self._init_done:
-            opening_time = int(opening_time / 0.2)
+            opening_time = int(round(opening_time / 0.2))
             if (opening_time in range(0, 9999999999999)) and (valve_id in range(1, 9)):
                 data = self.get_transfer_value(
                     VaemAccess.WRITE.value,
