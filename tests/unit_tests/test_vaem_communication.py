@@ -296,6 +296,15 @@ class TestVAEMModbusClientValveParameters:
         backend = vaem_tcp_mock._backend
         backend.set_valve_switching_time(valve_id=1, opening_time=100)
 
+    def test_set_valve_switching_time_rounds_fractional_time(self, vaem_tcp_backend, mocker):
+        """Test fractional switching times are rounded to the nearest VAEM unit."""
+        backend = vaem_tcp_backend
+        send_command = mocker.patch.object(backend, "send_command")
+
+        backend.set_valve_switching_time(valve_id=1, opening_time=32.38)
+
+        assert send_command.call_args.args[0]["transferValue"] == 162
+
     def test_get_valve_switching_time(self, vaem_tcp_mock):
         """Test getting valve switching time."""
         backend = vaem_tcp_mock._backend
