@@ -7,6 +7,7 @@ abstracting away from the end user.
 
 import logging
 
+from collections.abc import Sequence
 import struct
 import time
 import serial
@@ -156,7 +157,7 @@ class VAEMBase(ABC):
         pass
 
     @abstractmethod
-    def _transfer(self, write_data: list) -> list:
+    def _transfer(self, write_data: list) -> Sequence[int]:
         """
         Transfer information from Python driver to device.
 
@@ -1211,7 +1212,7 @@ class VAEMModbusTCP(VAEMBase):
             return None
         return data
 
-    def _transfer(self, write_data: list) -> list:
+    def _transfer(self, write_data: list) -> Sequence[int]:
         """
         Transfer information from Python driver to device.
 
@@ -1220,7 +1221,7 @@ class VAEMModbusTCP(VAEMBase):
         Returns:
             Response from VAEM device.
         """
-        data_registers = []
+        data_registers: Sequence[int] = []
 
         try:
             if not self.client.connected:
